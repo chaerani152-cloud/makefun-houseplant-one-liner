@@ -1,12 +1,17 @@
-"""Entry program for make.fun bounty: Your Houseplant's One-Line Review of You
-Writes the one-line entry to output/entry.txt
-"""
+import os
 from pathlib import Path
-ENTRY = """Five stars for enthusiasm, one star for watering — I am somehow both drowned and thirsty."""
+
+
 def main():
-    out = Path(__file__).parent / "output" / "entry.txt"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY + "\n", encoding="utf-8")
-    print(str(out))
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entry = (
+        "Three stars: I asked for sunlight, "
+        "got a selfie ring light, "
+        "and now I am photosynthesizing for the algorithm."
+    )
+    (out_dir / "entry.txt").write_text(entry, encoding="utf-8")
+
+
 if __name__ == "__main__":
     main()
